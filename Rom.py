@@ -2128,6 +2128,7 @@ def apply_rom_settings(rom, beep, color, quickswap, fastmenu, disable_music, spr
         if triforce_gfx in item_gfx_table.keys():
             (is_custom, address, palette, pal_addr, size) = item_gfx_table[triforce_gfx]
             address = address if is_custom else 0x8000 + address
+            rom.write_byte(snes_to_pc(0xA2B200+0x6C), 0x6C)
             write_int16(rom, snes_to_pc(0xA2C600+(0x6C*2)), address)
             write_int16(rom, snes_to_pc(0xA2C800+(0x6C*2)), address)
             rom.write_byte(snes_to_pc(0xA2B100+0x6C), 0 if size == 2 else 4)
