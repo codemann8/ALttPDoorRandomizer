@@ -234,6 +234,7 @@ def do_main_shuffle(entrances, exits, avail, mode_def):
         exits.remove('Tavern')
         if not avail.coupled:
             avail.decoupled_entrances.remove('Tavern North')
+            avail.decoupled_exits.remove('Tavern')
 
     # inverted sanc
     do_dark_sanc(entrances, exits, avail)
@@ -487,6 +488,7 @@ def do_standard_connections(avail):
         # cannot move uncle cave
         connect_two_way('Hyrule Castle Secret Entrance Stairs', std_exits[1], avail)
     else:
+        avail.exits.remove('Hyrule Castle Secret Entrance')
         connect_entrance('Hyrule Castle Entrance (South)', std_exits[0], avail)
         connect_entrance('Hyrule Castle Secret Entrance Stairs', std_exits[1], avail)
         random.shuffle(std_exits)
@@ -641,6 +643,7 @@ def do_dark_sanc(entrances, exits, avail):
             connect_entrance(choice, 'Dark Sanctuary Hint', avail)
             if not avail.coupled:
                 avail.decoupled_entrances.remove(choice)
+                avail.decoupled_exits.remove('Dark Sanctuary Hint')
             if avail.swapped and choice != 'Dark Sanctuary Hint':
                 swap_ent, swap_ext = connect_swap(choice, 'Dark Sanctuary Hint', avail)
                 entrances.remove(swap_ent)
@@ -1883,6 +1886,7 @@ def do_mandatory_connections_decoupled(avail, entrances, cave_options, must_exit
                       if e not in semi_resolved_entrances and bonk_fairy_exception(avail, e))
         connect_entrance(way_in, chosen_exit, avail)
         avail.decoupled_entrances.remove(way_in)
+        avail.decoupled_exits.remove(chosen_exit)
         if way_in in entrances:
             entrances.remove(way_in)
         connect_exit(chosen_exit, next_entrance, avail)
